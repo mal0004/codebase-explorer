@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codebase Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header id="header">
+    <span class="logo">&#x2B21; Codebase Explorer</span>
+    <div class="repo-input-group">
+      <input
+        id="repo-url"
+        type="text"
+        placeholder="https://github.com/owner/repo"
+        spellcheck="false"
+        autocomplete="off"
+      />
+      <button id="explore-btn">Explore</button>
+    </div>
+    <span id="rate-limit-display"></span>
+  </header>
+
+  <!-- ── Error banner ────────────────────────────────────── -->
+  <div id="error-banner" class="hidden"></div>
+
+  <!-- ── Landing ─────────────────────────────────────────── -->
+  <div id="landing">
+    <div class="landing-inner">
+      <h1>Explore any GitHub repository</h1>
+      <p>Treemap · Contributor heatmap · Dependency graph · Language stats</p>
+      <div class="examples">
+        <span class="ex-label">Try:</span>
+        <button class="example-btn" data-url="https://github.com/expressjs/express">expressjs/express</button>
+        <button class="example-btn" data-url="https://github.com/d3/d3">d3/d3</button>
+        <button class="example-btn" data-url="https://github.com/fastapi/fastapi">fastapi/fastapi</button>
+        <button class="example-btn" data-url="https://github.com/vuejs/vue">vuejs/vue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Loading overlay ─────────────────────────────────── -->
+  <div id="loading" class="hidden">
+    <div class="spinner"></div>
+    <span id="loading-msg">Fetching repository…</span>
+  </div>
+
+  <!-- ── Main layout (hidden until repo loaded) ──────────── -->
+  <div id="main" class="hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div id="repo-meta">
+        <a id="meta-link" href="#" target="_blank" rel="noopener">
+          <span id="meta-name">—</span>
+        </a>
+        <p id="meta-desc"></p>
+        <div class="meta-badges">
+          <span class="badge" title="Stars">&#9733; <span id="stat-stars">—</span></span>
+          <span class="badge" title="Forks">&#x2442; <span id="stat-forks">—</span></span>
+          <span class="badge" title="Open issues">&#9654; <span id="stat-issues">—</span></span>
+        </div>
+        <div class="meta-row"><span class="meta-key">Size</span><span id="stat-size">—</span></div>
+        <div class="meta-row"><span class="meta-key">License</span><span id="stat-license">—</span></div>
+        <div class="meta-row"><span class="meta-key">Pushed</span><span id="stat-updated">—</span></div>
+        <div class="meta-row"><span class="meta-key">Default branch</span><span id="stat-branch">—</span></div>
+      </div>
+
+      <div class="sidebar-section-title">Languages</div>
+      <div id="language-chart"></div>
+      <div id="language-legend"></div>
+
+      <div class="sidebar-section-title" style="margin-top:16px">Filter files</div>
+      <input id="file-search" type="text" placeholder="name or extension…" autocomplete="off" />
+      <div id="search-count"></div>
+    </aside>
+
+    <!-- Content -->
+    <div id="content">
+      <div id="tabs">
+        <button class="tab active" data-tab="treemap">Treemap</button>
+        <button class="tab" data-tab="heatmap">Contributors</button>
+        <button class="tab" data-tab="deps">Dependencies</button>
+      </div>
+
+      <div id="breadcrumb"></div>
+
+      <div id="treemap-panel"  class="panel"></div>
+      <div id="heatmap-panel"  class="panel hidden"></div>
+      <div id="deps-panel"     class="panel hidden"></div>
+    </div>
+
+  </div><!-- /#main -->
+
+</div><!-- /#app -->
+
+<!-- Tooltip -->
+<div id="tooltip"></div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
